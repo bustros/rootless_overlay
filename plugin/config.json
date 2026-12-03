@@ -1,0 +1,21 @@
+{
+  "description": "Rootless Swarm kernel VXLAN network driver",
+  "entrypoint": ["/usr/local/bin/rootless-overlay"],
+  "interface": {
+    "types": ["docker.networkdriver/1.0"],
+    "socket": "rootless-overlay.sock"
+  },
+  "network": {"type": "host"},
+  "mounts": [
+    {"name": "state", "source": "", "destination": "/var/lib/rootless-overlay", "type": "bind", "options": ["bind", "rw"], "settable": ["source"]}
+  ],
+  "env": [
+    {"name": "OVERLAY_INSTANCE_ID", "settable": ["value"], "value": ""},
+    {"name": "OVERLAY_BIND", "settable": ["value"], "value": ""},
+    {"name": "OVERLAY_ADVERTISE_IP", "settable": ["value"], "value": ""},
+    {"name": "OVERLAY_IPTABLES_BACKEND", "settable": ["value"], "value": "nft"}
+  ],
+  "linux": {
+    "capabilities": ["CAP_NET_ADMIN"]
+  }
+}
